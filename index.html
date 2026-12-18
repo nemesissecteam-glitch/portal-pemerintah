@@ -1,0 +1,679 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102c48">
+<title>Portal Pemerintahan Indonesia</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#102c48;
+  --blue:#174c75;
+  --gold:#c7a66a;
+  --paper:#f5f4f0;
+  --ink:#172b3d;
+  --muted:#77828c;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+}
+
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+
+.topline{
+  background:#0c2339;
+  color:#dce4ea;
+  padding:9px 7%;
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  letter-spacing:.5px;
+}
+
+header{
+  background:#fff;
+  padding:19px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  border-bottom:1px solid #e8e8e5;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.emblem{
+  width:51px;
+  height:51px;
+  border:1px solid #d8c49c;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#a9874c;
+  font-size:25px;
+}
+
+.brand h2{
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+  line-height:1.2;
+  color:var(--navy);
+}
+
+.brand p{
+  font-size:10px;
+  color:#78838c;
+  letter-spacing:1.4px;
+  margin-top:5px;
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:27px;
+}
+
+nav a{
+  font-size:12px;
+  font-weight:700;
+  color:#425365;
+  transition:.2s;
+}
+
+nav a:hover{color:#b38e51}
+
+.nav-button{
+  background:var(--navy);
+  color:white;
+  padding:13px 19px;
+  border:0;
+  font-size:11px;
+  font-weight:700;
+}
+
+.hero{
+  min-height:590px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient(90deg,rgba(8,28,47,.92),rgba(8,28,47,.55) 55%,rgba(8,28,47,.08)),
+    url('https://lan.go.id/wp-content/uploads/2022/06/WhatsApp-Image-2022-06-24-at-13.43.42-1024x682.jpeg') center/cover;
+  color:white;
+}
+
+.hero-content{
+  padding:90px 9%;
+  max-width:850px;
+  position:relative;
+  z-index:2;
+}
+
+.eyebrow{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:700;
+  color:#e1c48e;
+  margin-bottom:25px;
+}
+
+.eyebrow:before{
+  content:'';
+  width:35px;
+  height:1px;
+  background:var(--gold);
+}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(39px,6vw,72px);
+  line-height:1.12;
+  font-weight:700;
+  max-width:750px;
+}
+
+.hero h1 span{color:#e5c78e}
+
+.hero p{
+  color:#e1e5e9;
+  font-size:14px;
+  line-height:1.9;
+  max-width:570px;
+  margin:25px 0 32px;
+}
+
+.hero-actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.primary{
+  background:#c5a36c;
+  color:#172b3d;
+  border:0;
+  padding:16px 24px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.secondary{
+  border:1px solid rgba(255,255,255,.6);
+  color:white;
+  background:transparent;
+  padding:16px 24px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.primary:hover,.secondary:hover,.nav-button:hover{
+  opacity:.8;
+}
+
+.information{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  background:#fff;
+  margin:-1px 7% 0;
+  position:relative;
+  z-index:3;
+  box-shadow:0 12px 35px #102c4810;
+}
+
+.info-item{
+  padding:28px 30px;
+  border-right:1px solid #e9e9e6;
+}
+
+.info-item:last-child{border:0}
+
+.info-item small{
+  font-size:10px;
+  color:#9a835e;
+  letter-spacing:1.5px;
+  font-weight:700;
+}
+
+.info-item h3{
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  margin:8px 0;
+}
+
+.info-item p{
+  color:#7c8790;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.section{
+  padding:95px 8%;
+}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:38px;
+  gap:20px;
+}
+
+.section-head small{
+  color:#a28350;
+  font-weight:800;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.section-head h2{
+  font-family:'Playfair Display',serif;
+  font-size:37px;
+  color:var(--navy);
+  margin-top:10px;
+}
+
+.section-head p{
+  color:#78838c;
+  font-size:12px;
+  max-width:300px;
+  line-height:1.8;
+}
+
+.services{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.service{
+  background:white;
+  border:1px solid #eae9e4;
+  padding:30px;
+  min-height:220px;
+  transition:.25s;
+  position:relative;
+  overflow:hidden;
+}
+
+.service:hover{
+  transform:translateY(-5px);
+  border-color:#c5a36c;
+  box-shadow:0 15px 35px #102c4810;
+}
+
+.service .number{
+  font-family:'Playfair Display',serif;
+  color:#c6a66f;
+  font-size:28px;
+}
+
+.service h3{
+  font-size:16px;
+  color:var(--navy);
+  margin:20px 0 10px;
+}
+
+.service p{
+  font-size:12px;
+  color:#7b8790;
+  line-height:1.8;
+}
+
+.service a{
+  display:inline-block;
+  font-size:10px;
+  font-weight:800;
+  color:#a07d45;
+  margin-top:20px;
+  letter-spacing:1px;
+}
+
+.feature{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#102c48;
+  color:white;
+  min-height:390px;
+}
+
+.feature-image{
+  background:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85') center/cover;
+  min-height:350px;
+}
+
+.feature-content{
+  padding:65px 10%;
+  align-self:center;
+}
+
+.feature-content small{
+  color:#d6b77e;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:800;
+}
+
+.feature-content h2{
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+  margin:20px 0;
+  line-height:1.3;
+}
+
+.feature-content p{
+  color:#c2ced8;
+  font-size:12px;
+  line-height:2;
+}
+
+.feature-content button{
+  margin-top:25px;
+  background:#d3b47c;
+  color:#142c43;
+  border:0;
+  padding:14px 22px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.news-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.news{
+  background:white;
+  border:1px solid #eae9e4;
+  overflow:hidden;
+}
+
+.news img{
+  width:100%;
+  height:210px;
+  object-fit:cover;
+  display:block;
+}
+
+.news-content{padding:23px}
+
+.news-content small{
+  font-size:10px;
+  color:#a28250;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.news-content h3{
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+  line-height:1.5;
+  margin:12px 0;
+}
+
+.news-content p{
+  color:#7c8790;
+  font-size:11px;
+  line-height:1.8;
+}
+
+.news-content a{
+  display:inline-block;
+  margin-top:18px;
+  font-size:10px;
+  font-weight:800;
+  color:#a28250;
+}
+
+footer{
+  background:#0c2339;
+  color:white;
+  padding:55px 8% 25px;
+}
+
+.footer-top{
+  display:flex;
+  justify-content:space-between;
+  gap:30px;
+  flex-wrap:wrap;
+  padding-bottom:35px;
+  border-bottom:1px solid #ffffff20;
+}
+
+.footer-top h2{
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+}
+
+.footer-top p{
+  color:#aab7c3;
+  font-size:11px;
+  margin-top:10px;
+  line-height:1.8;
+}
+
+.footer-bottom{
+  padding-top:22px;
+  color:#8d9eac;
+  font-size:10px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+@media(max-width:850px){
+  header{padding:17px 5%;flex-wrap:wrap}
+  nav{width:100%;overflow-x:auto;gap:22px;padding:10px 0}
+  nav a{white-space:nowrap}
+  .topline{padding:9px 5%}
+  .hero{min-height:550px}
+  .hero-content{padding:75px 7%}
+  .information{margin:0 4%;grid-template-columns:1fr}
+  .info-item{border-right:0;border-bottom:1px solid #eee}
+  .section{padding:70px 5%}
+  .services,.news-grid{grid-template-columns:1fr 1fr}
+  .feature{grid-template-columns:1fr}
+}
+
+@media(max-width:540px){
+  .brand h2{font-size:16px}
+  .brand p{font-size:8px}
+  .nav-button{padding:10px}
+  .hero h1{font-size:43px}
+  .hero p{font-size:12px}
+  .section-head{align-items:start;flex-direction:column}
+  .section-head h2{font-size:30px}
+  .services,.news-grid{grid-template-columns:1fr}
+  .service{min-height:190px}
+  .feature-content{padding:45px 8%}
+  .feature-content h2{font-size:29px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topline">
+  <span>REPUBLIK INDONESIA · PORTAL INFORMASI PUBLIK</span>
+  <span>INFORMASI · TRANSPARANSI · PELAYANAN</span>
+</div>
+
+<header>
+  <div class="brand">
+    <div class="emblem">✦</div>
+    <div>
+      <h2>Portal Pemerintahan</h2>
+      <p>INFORMASI DAN LAYANAN PUBLIK</p>
+    </div>
+  </div>
+
+  <nav>
+    <a href="short6.html">BERANDA</a>
+    <a href="short6.html">PROFIL</a>
+    <a href="short6.html">LAYANAN</a>
+    <a href="short6.html">INFORMASI</a>
+    <a href="short6.html">BERITA</a>
+  </nav>
+
+  <button class="nav-button" onclick="goPage()">AKSES PORTAL ↗</button>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">PORTAL INFORMASI PEMERINTAHAN</div>
+
+    <h1>Membangun Negeri,<br><span>Melayani Masyarakat.</span></h1>
+
+    <p>
+      Pusat informasi publik dan akses layanan pemerintahan.
+      Menghadirkan informasi, pelayanan, serta perkembangan
+      pembangunan untuk masyarakat Indonesia.
+    </p>
+
+    <div class="hero-actions">
+      <button class="primary" onclick="goPage()">JELAJAHI PORTAL ↗</button>
+      <button class="secondary" onclick="goPage()">INFORMASI PUBLIK</button>
+    </div>
+  </div>
+</section>
+
+<section class="information">
+  <div class="info-item">
+    <small>01 / INFORMASI</small>
+    <h3>Informasi Publik</h3>
+    <p>Akses berbagai informasi dan dokumentasi pemerintahan.</p>
+  </div>
+
+  <div class="info-item">
+    <small>02 / PELAYANAN</small>
+    <h3>Layanan Masyarakat</h3>
+    <p>Kemudahan akses informasi pelayanan untuk masyarakat.</p>
+  </div>
+
+  <div class="info-item">
+    <small>03 / TRANSPARANSI</small>
+    <h3>Keterbukaan Publik</h3>
+    <p>Mendorong transparansi dan keterbukaan informasi.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <small>AKSES INFORMASI</small>
+      <h2>Layanan Pemerintahan</h2>
+    </div>
+    <p>Berbagai kategori akses informasi dalam satu portal terpadu.</p>
+  </div>
+
+  <div class="services">
+    <div class="service">
+      <div class="number">01</div>
+      <h3>Administrasi Publik</h3>
+      <p>Informasi administrasi dan kebutuhan pelayanan masyarakat.</p>
+      <a href="short6.html">BUKA LAYANAN ↗</a>
+    </div>
+
+    <div class="service">
+      <div class="number">02</div>
+      <h3>Dokumen Pemerintahan</h3>
+      <p>Informasi dokumen dan publikasi institusi pemerintahan.</p>
+      <a href="short6.html">LIHAT DOKUMEN ↗</a>
+    </div>
+
+    <div class="service">
+      <div class="number">03</div>
+      <h3>Informasi Kebijakan</h3>
+      <p>Informasi kebijakan dan regulasi pemerintahan.</p>
+      <a href="short6.html">SELENGKAPNYA ↗</a>
+    </div>
+
+    <div class="service">
+      <div class="number">04</div>
+      <h3>Pengaduan Masyarakat</h3>
+      <p>Saluran informasi dan aspirasi untuk masyarakat.</p>
+      <a href="short6.html">KUNJUNGI ↗</a>
+    </div>
+
+    <div class="service">
+      <div class="number">05</div>
+      <h3>Data dan Statistik</h3>
+      <p>Informasi statistik dan data pembangunan nasional.</p>
+      <a href="short6.html">AKSES DATA ↗</a>
+    </div>
+
+    <div class="service">
+      <div class="number">06</div>
+      <h3>Agenda Pemerintahan</h3>
+      <p>Informasi agenda, kegiatan, dan publikasi resmi.</p>
+      <a href="short6.html">LIHAT AGENDA ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="feature">
+  <div class="feature-image"></div>
+  <div class="feature-content">
+    <small>PEMBANGUNAN NASIONAL</small>
+    <h2>Menuju Indonesia yang Lebih Maju.</h2>
+    <p>
+      Pembangunan berkelanjutan merupakan bagian dari upaya
+      menciptakan masa depan yang lebih baik melalui kolaborasi,
+      inovasi, dan pelayanan kepada masyarakat.
+    </p>
+    <button onclick="goPage()">BACA INFORMASI LENGKAP ↗</button>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <small>PUSAT PUBLIKASI</small>
+      <h2>Informasi & Publikasi</h2>
+    </div>
+    <p>Dokumentasi dan referensi informasi pemerintahan.</p>
+  </div>
+
+  <div class="news-grid">
+    <article class="news">
+      <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=85" alt="Gedung parlemen">
+      <div class="news-content">
+        <small>INFORMASI NASIONAL</small>
+        <h3>Perkembangan Informasi dan Kebijakan Nasional</h3>
+        <p>Informasi mengenai perkembangan kebijakan dan penyelenggaraan pemerintahan.</p>
+        <a href="short6.html">BACA SELENGKAPNYA ↗</a>
+      </div>
+    </article>
+
+    <article class="news">
+      <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="Kantor modern">
+      <div class="news-content">
+        <small>PELAYANAN PUBLIK</small>
+        <h3>Transformasi Pelayanan Berbasis Digital</h3>
+        <p>Perkembangan akses informasi dan pemanfaatan teknologi pelayanan publik.</p>
+        <a href="short6.html">BACA SELENGKAPNYA ↗</a>
+      </div>
+    </article>
+
+    <article class="news">
+      <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85" alt="Arsitektur gedung">
+      <div class="news-content">
+        <small>PEMBANGUNAN</small>
+        <h3>Pengembangan Infrastruktur dan Kawasan</h3>
+        <p>Informasi pembangunan infrastruktur dan pengembangan kawasan nasional.</p>
+        <a href="short6.html">BACA SELENGKAPNYA ↗</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <h2>Portal Pemerintahan</h2>
+      <p>Informasi publik · Pelayanan · Transparansi</p>
+    </div>
+    <div>
+      <p>PORTAL INFORMASI</p>
+      <p>Beranda · Profil · Layanan · Publikasi</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Portal Pemerintahan — Konsep Website Demo.</span>
+    <span>Bukan situs resmi instansi pemerintah.</span>
+  </div>
+</footer>
+
+<script>
+function goPage(){
+  window.location.href = "short6.html";
+}
+</script>
+
+</body>
+</html>
